@@ -1,0 +1,51 @@
+name: New rule
+description: Propose a check that can land in the YAML rule pack.
+title: "rule: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rules live in `rules/`. A new token shape or personal-data pattern can be YAML only when a detect kind already exists. Use fake secrets in every example. Read `docs/checks.md`.
+  - type: input
+    id: rule_id
+    attributes:
+      label: Suggested id
+      description: For example ARETHUSA-SECRET-006 or ARETHUSA-PII-005.
+      placeholder: ARETHUSA-SECRET-006
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested severity
+      options:
+        - critical
+        - high
+        - medium
+        - low
+        - info
+    validations:
+      required: true
+  - type: textarea
+    id: catches
+    attributes:
+      label: What it should catch
+      description: One or two sentences a newcomer can understand, plus why this value should not reach a prompt.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example context
+      description: A small snippet. Fake tokens only. Do not include a live key or a real customer's data.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix text
+      description: The sentence Arethusa should print under Fix.
+    validations:
+      required: true

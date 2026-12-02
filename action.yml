@@ -1,0 +1,54 @@
+name: Arethusa
+description: >
+  Scan AI context files for secrets, tokens, and personal data before they
+  reach a prompt. Local, redacted output, no upload.
+branding:
+  icon: lock
+  color: blue
+
+inputs:
+  path:
+    description: File or directory to scan.
+    required: false
+    default: "."
+  fail-on:
+    description: "Exit 2 at this severity or above: critical, high, medium, low, info, or none."
+    required: false
+    default: high
+  format:
+    description: "Output format written to the job log: pretty, json, markdown, or sarif."
+    required: false
+    default: pretty
+  sarif-file:
+    description: Also write SARIF to this path. Leave empty to skip the file.
+    required: false
+    default: arethusa.sarif
+  config:
+    description: Optional path to an .arethusa.yml settings file.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.11"
+
+    - name: Install Arethusa
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+
+    - name: Scan context files
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(scan "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}" --format "${{ inputs.format }}" --no-write)
+        if [ -n "${{ inputs.config }}" ]; then
+          args+=(--config "${{ inputs.config }}")
+        fi
+        if [ -n "${{ inputs.sarif-file }}" ]; then
+          args+=(--sarif "${{ inputs.sarif-file }}")
+        fi
+        arethusa "${args[@]}"

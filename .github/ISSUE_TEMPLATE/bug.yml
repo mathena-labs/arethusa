@@ -1,0 +1,46 @@
+name: Bug report
+description: Arethusa crashed, missed a file, or printed something it should not.
+title: "bug: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Do not paste a live API key, private key, or customer data. Replace secrets with a fake of the same shape.
+  - type: input
+    id: version
+    attributes:
+      label: Arethusa version
+      description: Output of `arethusa --version`.
+      placeholder: arethusa 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      description: The exact command, with any secret values removed.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Exit code, the finding id if one was wrong, and any error text. Confirm that no raw secret is in this text.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Redacted sample
+      description: The smallest context file that shows the bug, with secrets replaced by fakes.
+      render: markdown
+    validations:
+      required: false
