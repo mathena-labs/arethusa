@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a capability that is not a single new check.
+title: "feature: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a new check id, use the "New rule" template instead. Arethusa stays local. It does not upload prompt text. The proxy stays opt-in and loopback-only unless a change says otherwise.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who has this problem, and what they do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What Arethusa should do, and what it should still refuse to do.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: Links, related tools, or a sketch of the command line.
+    validations:
+      required: false

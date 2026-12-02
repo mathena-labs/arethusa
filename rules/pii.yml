@@ -1,0 +1,40 @@
+# A short personal-data pack for text that is about to be shown to a model.
+# Matches are redacted. Email and phone are medium so they warn without failing
+# the default high gate. National IDs and payment cards fail that gate.
+
+rules:
+  - id: ARETHUSA-PII-001
+    title: Email address
+    severity: medium
+    category: pii
+    detect: pii_email
+    summary: An email address is sitting in text a model may read.
+    fix: Remove the address, or move the conversation to a system that is allowed to hold customer contact data.
+    regex: '(?<![A-Za-z0-9._%+-])([A-Za-z0-9._%+-]{1,64})@([A-Za-z0-9.-]+\.[A-Za-z]{2,})(?![A-Za-z0-9.-])'
+
+  - id: ARETHUSA-PII-002
+    title: Phone number
+    severity: medium
+    category: pii
+    detect: pii_phone
+    summary: A phone number is sitting in text a model may read.
+    fix: Remove the number before the text is saved into rules, memory, or a prompt.
+    regex: '(?<!\d)(?:\+1[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}(?!\d)'
+
+  - id: ARETHUSA-PII-003
+    title: US Social Security number
+    severity: high
+    category: pii
+    detect: pii_ssn
+    summary: A US Social Security number shape is sitting in text a model may read.
+    fix: Delete the number from the context file and from any transcript that captured it. Do not send it to a hosted model.
+    regex: '(?<!\d)(?!000|666|9\d{2})(\d{3})-(?!00)(\d{2})-(?!0000)(\d{4})(?!\d)'
+
+  - id: ARETHUSA-PII-004
+    title: Payment card number
+    severity: high
+    category: pii
+    detect: pii_card
+    summary: A payment card number that passes the Luhn check is sitting in text a model may read.
+    fix: Remove the number. A test card is still card data in a prompt, and a real card has to be treated as exposed.
+    regex: '(?<!\d)(?:4\d{3}|5[1-5]\d{2}|3[47]\d{2}|6(?:011|5\d{2}))(?:[ -]?\d{4}){2,4}(?!\d)'

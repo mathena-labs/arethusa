@@ -1,0 +1,13 @@
+# Copy to .arethusa.yml in the project you want to scan.
+# Arethusa loads .arethusa.yml from the working directory or a parent, and stops at the git root.
+
+fail_on: high
+
+ignore_globs:
+  - "vendor/**"
+
+allow_email_domains:
+  - acme.test
+
+# Exact values to treat as non-secrets. Use this for a known dummy, not for a live key.
+ignore_values: []

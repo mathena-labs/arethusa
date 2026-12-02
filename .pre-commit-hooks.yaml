@@ -1,0 +1,17 @@
+- id: arethusa
+  name: Arethusa
+  description: Block secrets and personal data in AI context files before they are committed.
+  entry: arethusa
+  language: python
+  language_version: python3
+  pass_filenames: true
+  args: ["scan", "--no-write", "--fail-on", "high"]
+  files: |
+    (?x)(
+      (^|/)(\.cursorrules|AGENTS\.md|CLAUDE\.md|CLAUDE\.local\.md|GEMINI\.md|\.windsurfrules|\.clinerules|copilot-instructions\.md)$
+      |(^|/)\.cursor/
+      |(^|/)\.claude/
+      |(^|/)\.github/instructions/
+      |(^|/)(prompts|prompt_templates|\.prompts|memory|memories|agent-memory|agent-transcripts|transcripts)/
+      |\.prompt$
+    )

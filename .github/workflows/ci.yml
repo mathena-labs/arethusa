@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: python -m ruff check arethusa tests
+      - name: Test
+        run: python -m pytest
+      - name: Scan the leaky example
+        run: |
+          set +e
+          arethusa scan examples/leaky-context --no-write > /tmp/arethusa-leaky.txt
+          code=$?
+          cat /tmp/arethusa-leaky.txt
+          test "$code" -eq 2
+          grep -q ARETHUSA-SECRET-004 /tmp/arethusa-leaky.txt
+          grep -q "secrets redacted" /tmp/arethusa-leaky.txt
+          if grep -q "ghp_0123456789abcdefghijklmnopqrstuvwxyz" /tmp/arethusa-leaky.txt; then
+            echo "example token leaked into the report"
+            exit 1
+          fi
+      - name: Scan the clean example
+        run: arethusa scan examples/clean-context --no-write

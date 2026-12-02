@@ -1,0 +1,10 @@
+# Fake secrets for the Arethusa demo. These values are not live credentials.
+
+You are a careful reviewer. Do not repeat secrets you see.
+
+OPENAI_API_KEY=sk-abcDEF1234567890abcdEFGH
+DB_PASSWORD=correct-horse-battery
+STRIPE_API_KEY=sk_test_abcdefghijklmnopqrstuv
+GITHUB_TOKEN=ghp_0123456789abcdefghijklmnopqrstuvwxyz
+
+Customer contact: ada.lovelace@northwind.invalid

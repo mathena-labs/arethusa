@@ -1,0 +1,11 @@
+# Context-specific checks. These describe how the secret showed up, not a new key shape.
+
+rules:
+  - id: ARETHUSA-CTX-001
+    title: Pasted environment block
+    severity: high
+    category: context
+    detect: dotenv_dump
+    summary: Several secret assignments appear in one context file, which usually means a .env block was pasted into a prompt or a rules file.
+    fix: Delete the block. Name the variables the assistant may read, and keep the values in a secret store.
+    min_assignments: 3

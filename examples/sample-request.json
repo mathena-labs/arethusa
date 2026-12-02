@@ -1,0 +1,9 @@
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarize this note. GitHub token ghp_0123456789abcdefghijklmnopqrstuvwxyz and email ada.lovelace@northwind.invalid"
+    }
+  ]
+}

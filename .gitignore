@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Arethusa local reports
+arethusa-report.md
+arethusa.sarif
