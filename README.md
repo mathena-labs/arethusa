@@ -1,4 +1,4 @@
-![Arethusa banner placeholder: the word Arethusa and the line Stop keys and customer data before they reach the prompt](docs/assets/arethusa-banner.png)
+![Arethusa banner: a wireframe figure holding a glowing lock, beside the word Arethusa](docs/assets/arethusa-banner.png)
 
 # Arethusa
 
