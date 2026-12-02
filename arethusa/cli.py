@@ -94,7 +94,10 @@ def scan(
     stdin: Annotated[bool, typer.Option("--stdin", help="Scan text from stdin instead of files.")] = False,
     staged: Annotated[
         bool,
-        typer.Option("--staged", help="Scan only AI context files from the given paths."),
+        typer.Option(
+            "--staged",
+            help="Scan the staged index blob of AI context files, which is what git commit records.",
+        ),
     ] = False,
     settings_path: Annotated[
         Path | None,
